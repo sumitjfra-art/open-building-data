@@ -144,3 +144,17 @@ def test_importer_stops_on_row_count_or_duplicates(tmp_path):
     assert result["status"] == "stopped"
     assert result["imported"] == 0 and result["skipped"] == ["LG 1"]
     assert not (repo / "buildings").exists()
+
+
+def test_main_exits_nonzero_when_import_is_rejected(tmp_path, monkeypatch):
+    src, repo = tmp_path / "src", tmp_path / "repo"
+    src.mkdir()
+    repo.mkdir()
+    # A gap (01:45 -> 02:15 missing 02:00) makes process_file stop with status "stopped".
+    path = src / "LoadProfile_20IPs_2016.csv"
+    write_source(path, ["01.01.2016 01:45:00", "01.01.2016 02:15:00"], [1.0, 2.0])
+    monkeypatch.setattr(IMPORTER, "SOURCES", [meta_for(path, 2016, expected_rows=2)])
+    monkeypatch.setattr("sys.argv", ["import", "--src", str(src), "--repo", str(repo)])
+    result = IMPORTER.process_file(src, IMPORTER.SOURCES[0], repo)
+    assert result["status"] != "ok"
+    assert IMPORTER.main() == 1

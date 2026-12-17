@@ -193,3 +193,12 @@ def test_scope_sizing_measured_building(repo):
     assert result["scenarios"]["A_load"]["hours_over_export_limit"] is None
     md = (bdir / "analysis" / "scope_sizing.md").read_text()
     assert "Skipped" in md
+
+
+def test_measured_header_only_profile_fails_cleanly(repo):
+    bdir = add_measured_building(repo)
+    pd.DataFrame({"timestamp_utc": pd.Series([], dtype=str),
+                  "active_power_kw": pd.Series([], dtype=float)}).to_parquet(
+        bdir / "profiles" / "total_load_15min.parquet", index=False)
+    code, out = run(repo)
+    assert code == 1 and "no data rows" in out
