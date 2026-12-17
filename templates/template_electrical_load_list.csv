@@ -1,0 +1,5 @@
+asset_id,category,zone,equipment_name,voltage_v,phase,qty,rated_kw_each,power_factor,duty_cycle,redundancy,demand_factor,connected_kw,demand_kw,ups_backed
+PDU-01,it,Hall A,Power Distribution Unit,400,3P,2,500,0.95,Continuous,2N,0.75,1000,750,true
+CH-01,cooling,Yard,Chiller / Dry Cooler,400,3P,2,250,0.90,Continuous,N+1,0.80,500,400,false
+LT-01,lighting,Hall A,LED Lighting & Controls,230,1P,1,25,0.98,Intermittent,N,0.80,25,20,false
+EV-01,ev_charging,Car park,AC EV charger 22 kW,400,3P,1,22,0.99,Intermittent,N,0.50,22,11,false

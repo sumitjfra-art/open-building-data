@@ -1,0 +1,188 @@
+{
+  "building_id": "eu_colocation_2000kw_002",
+  "data_origin": "synthetic",
+  "assumptions": {
+    "lv_voltage_v": 400,
+    "default_site_power_factor": 0.95,
+    "design_margin": 0.1,
+    "transformer_max_loading": 0.8,
+    "transformer_standard_kva": [
+      250,
+      315,
+      400,
+      500,
+      630,
+      800,
+      1000,
+      1250,
+      1600,
+      2000,
+      2500,
+      3150,
+      4000
+    ],
+    "acb_frame_a": [
+      630,
+      800,
+      1000,
+      1250,
+      1600,
+      2000,
+      2500,
+      3200,
+      4000,
+      5000,
+      6300
+    ],
+    "ups_output_pf": 1.0,
+    "ups_max_loading": 0.8,
+    "ups_standard_kva": [
+      100,
+      120,
+      160,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1600
+    ],
+    "site_power_factor": 0.95
+  },
+  "scenarios": {
+    "A_load": {
+      "peak_import_kw": 1401.3,
+      "p99_import_kw": 1307.3,
+      "peak_export_kw": 0.0,
+      "import_mwh": 9840.0,
+      "export_mwh": 0.0,
+      "load_factor": 0.802,
+      "hours_over_import_limit": 0.0,
+      "hours_over_export_limit": 0.0,
+      "energy_over_export_limit_mwh": 0.0,
+      "design_kw_with_margin": 1541.4,
+      "sizing": {
+        "apparent_kva": 1622.6,
+        "tx_required_kva": 2028.2,
+        "tx_selected_kva": 2500,
+        "incomer_current_a": 3608.0,
+        "acb_frame_a": 4000
+      }
+    },
+    "B_load_ev": {
+      "peak_import_kw": 1667.4,
+      "p99_import_kw": 1486.6,
+      "peak_export_kw": 0.0,
+      "import_mwh": 10230.6,
+      "export_mwh": 0.0,
+      "load_factor": 0.7,
+      "hours_over_import_limit": 0.0,
+      "hours_over_export_limit": 0.0,
+      "energy_over_export_limit_mwh": 0.0,
+      "design_kw_with_margin": 1834.1,
+      "sizing": {
+        "apparent_kva": 1930.7,
+        "tx_required_kva": 2413.3,
+        "tx_selected_kva": 2500,
+        "incomer_current_a": 3608.0,
+        "acb_frame_a": 4000
+      }
+    },
+    "C_load_ev_pv": {
+      "peak_import_kw": 1579.6,
+      "p99_import_kw": 1388.5,
+      "peak_export_kw": 0.0,
+      "import_mwh": 9742.2,
+      "export_mwh": 0.0,
+      "load_factor": 0.704,
+      "hours_over_import_limit": 0.0,
+      "hours_over_export_limit": 0.0,
+      "energy_over_export_limit_mwh": 0.0,
+      "design_kw_with_margin": 1737.6,
+      "sizing": {
+        "apparent_kva": 1829.0,
+        "tx_required_kva": 2286.3,
+        "tx_selected_kva": 2500,
+        "incomer_current_a": 3608.0,
+        "acb_frame_a": 4000
+      }
+    },
+    "D_load_ev_pv_bess": {
+      "peak_import_kw": 1247.4,
+      "p99_import_kw": 1247.0,
+      "peak_export_kw": 0.0,
+      "import_mwh": 9748.5,
+      "export_mwh": 0.0,
+      "load_factor": 0.892,
+      "hours_over_import_limit": 0.0,
+      "hours_over_export_limit": 0.0,
+      "energy_over_export_limit_mwh": 0.0,
+      "design_kw_with_margin": 1372.1,
+      "sizing": {
+        "apparent_kva": 1444.4,
+        "tx_required_kva": 1805.4,
+        "tx_selected_kva": 2000,
+        "incomer_current_a": 2887.0,
+        "acb_frame_a": 3200
+      }
+    },
+    "L_load_list_design": {
+      "design_kw": 1985.4,
+      "sizing": {
+        "apparent_kva": 2089.9,
+        "tx_required_kva": 2612.4,
+        "tx_selected_kva": 3150,
+        "incomer_current_a": 4547.0,
+        "acb_frame_a": 5000
+      }
+    }
+  },
+  "ups": {
+    "load_list": {
+      "load_kw": 1076.4,
+      "required_kva": 1345.5,
+      "selected_kva_per_system": 1600,
+      "redundancy": "2N",
+      "systems": 2
+    },
+    "profile": {
+      "load_kw": 1107.5,
+      "required_kva": 1384.4,
+      "selected_kva_per_system": 1600,
+      "redundancy": "2N",
+      "systems": 2,
+      "note": "IT profile peak x (1+margin) + non-IT UPS-backed load-list demand"
+    }
+  },
+  "der_indicators": {
+    "pv": {
+      "generation_mwh": 488.4,
+      "specific_yield_kwh_per_kwp": 977.0,
+      "self_consumption_pct_without_bess": 100.0,
+      "self_sufficiency_pct": 4.8,
+      "peak_reduction_kw": 87.8
+    },
+    "bess": {
+      "peak_reduction_kw": 332.2,
+      "equivalent_full_cycles": 36.1,
+      "charged_mwh": 64.0,
+      "discharged_mwh": 57.7,
+      "losses_mwh": 6.3,
+      "soc_min_pct": 10.0,
+      "soc_max_pct": 90.0
+    },
+    "ev": {
+      "energy_mwh": 390.6,
+      "peak_kw": 357.4,
+      "installed_kw": 410,
+      "coincident_peak_increase_kw": 266.1
+    }
+  },
+  "findings": [
+    "Profile-based sizing with PV+BESS supports a 2000 kVA transformer vs 3150 kVA from the load list."
+  ]
+}

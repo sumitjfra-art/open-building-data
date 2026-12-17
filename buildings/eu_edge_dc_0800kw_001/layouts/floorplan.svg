@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" font-family="sans-serif">
+<title>eu_edge_dc_0800kw_001 floor plan (SYNTHETIC)</title>
+<g transform="translate(20,40)">
+<rect x="0" y="0" width="600" height="400" fill="none" stroke="#111" stroke-width="3"/>
+<rect x="0" y="0" width="360" height="400" fill="#dbeafe" stroke="#333"/>
+<text x="180.0" y="200.0" text-anchor="middle" font-size="14">Data Hall A</text>
+<text x="180.0" y="218.0" text-anchor="middle" font-size="11">360 m²</text>
+<rect x="360" y="0" width="240" height="200" fill="#fde68a" stroke="#333"/>
+<text x="480.0" y="100.0" text-anchor="middle" font-size="14">Electrical Room</text>
+<text x="480.0" y="118.0" text-anchor="middle" font-size="11">120 m²</text>
+<rect x="360" y="200" width="240" height="200" fill="#d1fae5" stroke="#333"/>
+<text x="480.0" y="300.0" text-anchor="middle" font-size="14">Mechanical / Office</text>
+<text x="480.0" y="318.0" text-anchor="middle" font-size="11">120 m²</text>
+</g><text x="20" y="25" font-size="14">eu_edge_dc_0800kw_001 — SYNTHETIC, 30 m × 20 m, scale 20 px/m</text></svg>

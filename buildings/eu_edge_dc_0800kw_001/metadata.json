@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "building_id": "eu_edge_dc_0800kw_001",
+  "name": "Synthetic edge data centre, 800 kW class",
+  "region": "EU",
+  "country_code": "DE",
+  "building_type": "data_center",
+  "data_origin": "synthetic",
+  "floor_area_m2": 600,
+  "nominal_voltage_v": "400Y/230",
+  "frequency_hz": 50,
+  "service_level": "MV",
+  "mv_voltage_kv": 20,
+  "it_load_kw": 500,
+  "design_pue": 1.4,
+  "total_connected_load_kw": 1015.0,
+  "peak_demand_kw": 734.05,
+  "grid": {
+    "import_limit_kw": 800,
+    "export_limit_kw": 0,
+    "site_power_factor": 0.95
+  },
+  "der": {
+    "pv": {
+      "dc_kwp": 250,
+      "ac_kw": 200,
+      "mounting": "mixed",
+      "tilt_deg": 15,
+      "azimuth_deg": 180
+    },
+    "bess": {
+      "energy_kwh": 500,
+      "power_kw": 250,
+      "chemistry": "LFP",
+      "round_trip_efficiency": 0.9,
+      "soc_min_pct": 10,
+      "soc_max_pct": 90,
+      "dispatch_strategy": "peak_shaving"
+    },
+    "ev": {
+      "chargers": [
+        {
+          "type": "AC",
+          "power_kw": 22,
+          "qty": 4
+        }
+      ],
+      "load_management": false
+    }
+  },
+  "profiles": {
+    "interval_minutes": 15,
+    "timezone": "UTC",
+    "start_utc": "2025-01-01T00:00:00Z",
+    "end_utc": "2025-12-31T23:45:00Z",
+    "sign_convention": "load_positive"
+  },
+  "source_license": "CC-BY-4.0",
+  "generator": "scripts/generate_synthetic.py",
+  "notes": "SYNTHETIC sample. Not a real site. Weather, PV, EV and load shapes are simple parametric models. BESS dispatch: peak shaving to 524.9 kW with PV-surplus and night charging."
+}

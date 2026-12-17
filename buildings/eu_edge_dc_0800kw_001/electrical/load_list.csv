@@ -1,0 +1,10 @@
+asset_id,category,zone,equipment_name,voltage_v,phase,qty,rated_kw_each,power_factor,duty_cycle,redundancy,demand_factor,connected_kw,demand_kw,ups_backed
+IT-01,it,Data Hall A,IT racks via PDUs,400,3P,20,25.0,0.95,Continuous,2N,0.8,500.0,400.0,true
+UPS-L-01,ups_loss,Electrical Room,UPS losses and battery charging,400,3P,2,25.0,0.99,Continuous,2N,0.8,50.0,40.0,false
+CH-01,cooling,Yard,Air-cooled chiller,400,3P,3,90.0,0.88,Continuous,N+1,0.67,270.0,180.9,false
+CRAH-01,cooling,Data Hall A,CRAH fan wall,400,3P,6,7.5,0.92,Continuous,N+2,0.67,45.0,30.15,true
+PMP-01,mechanical,Mechanical / Office,Chilled water pumps,400,3P,2,11.0,0.88,Continuous,N+1,0.5,22.0,11.0,false
+LT-01,lighting,All,LED lighting and controls,230,1P,1,12.0,0.98,Intermittent,N,0.8,12.0,9.6,false
+AUX-01,auxiliary,Mechanical / Office,"Small power, BMS, security",230,1P,1,20.0,0.95,Intermittent,N,0.6,20.0,12.0,true
+EV-AC-01,ev_charging,Car park,AC EV charger 22 kW,400,3P,4,22.0,0.99,Intermittent,N,0.5,88.0,44.0,false
+BESS-AUX-01,bess_aux,Yard,BESS HVAC and controls,400,3P,1,8.0,0.9,Continuous,N,0.8,8.0,6.4,false

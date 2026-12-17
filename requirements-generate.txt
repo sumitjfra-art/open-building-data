@@ -1,0 +1,4 @@
+# Only for scripts/generate_synthetic.py (DXF and IFC output)
+-r requirements.txt
+ezdxf>=1.1
+ifcopenshell>=0.8

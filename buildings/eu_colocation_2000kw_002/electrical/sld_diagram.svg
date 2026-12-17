@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" font-family="sans-serif" font-size="12">
+<title>eu_colocation_2000kw_002 single-line diagram (SYNTHETIC, schematic)</title>
+<text x="20" y="24" font-size="14">eu_colocation_2000kw_002 — schematic SLD (SYNTHETIC). Ratings: see analysis/scope_sizing.md</text>
+<text x="520.0" y="60" text-anchor="middle">Utility MV 10 kV, 50 Hz</text>
+<line x1="520.0" y1="66" x2="520.0" y2="110" stroke="#000" stroke-width="2"/>
+<circle cx="520.0" cy="125" r="15" fill="none" stroke="#000" stroke-width="2"/>
+<circle cx="520.0" cy="145" r="15" fill="none" stroke="#000" stroke-width="2"/>
+<text x="545.0" y="140">TX-01 10/0.4 kV Dyn11</text>
+<line x1="520.0" y1="160" x2="520.0" y2="200" stroke="#000" stroke-width="2"/>
+<rect x="512.0" y="175" width="16" height="16" fill="#fff" stroke="#000"/>
+<text x="535.0" y="188">ACB incomer</text>
+<line x1="40" y1="200" x2="1000" y2="200" stroke="#000" stroke-width="6"/>
+<text x="40" y="192">MDB 400Y/230 V</text>
+<line x1="120" y1="200" x2="120" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="114" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="60" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="120" y="325" text-anchor="middle">UPS 2N</text>
+<line x1="120" y1="340" x2="120" y2="380" stroke="#000" stroke-width="2"/>
+<text x="120" y="398" text-anchor="middle">IT load</text>
+<text x="120" y="416" text-anchor="middle">1200 kW IT</text>
+<line x1="280" y1="200" x2="280" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="274" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="220" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="280" y="325" text-anchor="middle">Cooling MCC</text>
+<line x1="280" y1="340" x2="280" y2="380" stroke="#000" stroke-width="2"/>
+<text x="280" y="398" text-anchor="middle">Chillers, CRAH, pumps</text>
+<text x="280" y="416" text-anchor="middle"></text>
+<line x1="440" y1="200" x2="440" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="434" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="380" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="440" y="325" text-anchor="middle">Aux DB</text>
+<line x1="440" y1="340" x2="440" y2="380" stroke="#000" stroke-width="2"/>
+<text x="440" y="398" text-anchor="middle">Lighting, small power</text>
+<text x="440" y="416" text-anchor="middle"></text>
+<line x1="600" y1="200" x2="600" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="594" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="540" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="600" y="325" text-anchor="middle">EV DB</text>
+<line x1="600" y1="340" x2="600" y2="380" stroke="#000" stroke-width="2"/>
+<text x="600" y="398" text-anchor="middle">EV chargers</text>
+<text x="600" y="416" text-anchor="middle">410 kW</text>
+<line x1="760" y1="200" x2="760" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="754" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="700" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="760" y="325" text-anchor="middle">PV inverters</text>
+<line x1="760" y1="340" x2="760" y2="380" stroke="#000" stroke-width="2"/>
+<text x="760" y="398" text-anchor="middle">PV array</text>
+<text x="760" y="416" text-anchor="middle">500 kWp / 420 kW</text>
+<line x1="920" y1="200" x2="920" y2="300" stroke="#000" stroke-width="2"/>
+<rect x="914" y="230" width="12" height="12" fill="#fff" stroke="#000"/>
+<rect x="860" y="300" width="120" height="40" fill="#f5f5f5" stroke="#000"/>
+<text x="920" y="325" text-anchor="middle">BESS PCS</text>
+<line x1="920" y1="340" x2="920" y2="380" stroke="#000" stroke-width="2"/>
+<text x="920" y="398" text-anchor="middle">Battery</text>
+<text x="920" y="416" text-anchor="middle">1000 kW / 2000 kWh</text>
+</svg>

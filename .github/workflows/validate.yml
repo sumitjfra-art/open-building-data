@@ -1,0 +1,27 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate buildings
+        run: python scripts/validate_repo.py
+      - name: Check catalog.json is current
+        run: python scripts/merge_catalog.py --check
+      - name: Validator tests
+        run: python -m pytest -q tests
+      - name: Scope sizing runs
+        run: python scripts/scope_sizing.py
+      - name: Check analysis outputs are current
+        run: git diff --exit-code -- buildings

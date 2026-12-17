@@ -1,0 +1,12 @@
+{
+  "_comment": "Assumptions for scripts/scope_sizing.py. Change here, not in code. Values are typical planning assumptions, not code requirements; check against the project's design basis and local DSO rules.",
+  "lv_voltage_v": 400,
+  "default_site_power_factor": 0.95,
+  "design_margin": 0.10,
+  "transformer_max_loading": 0.80,
+  "transformer_standard_kva": [250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000],
+  "acb_frame_a": [630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300],
+  "ups_output_pf": 1.0,
+  "ups_max_loading": 0.80,
+  "ups_standard_kva": [100, 120, 160, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1600]
+}

@@ -1,0 +1,117 @@
+{
+  "type": "FeatureCollection",
+  "crs_note": "Local engineering coordinates in metres (origin = building SW corner). Not WGS84; see docs/formats.md.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "data_hall_a",
+        "name": "Data Hall A",
+        "use": "data_hall",
+        "area_m2": 360,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              18,
+              0
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "electrical_room",
+        "name": "Electrical Room",
+        "use": "electrical",
+        "area_m2": 120,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18,
+              10
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              18,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "mechanical_office",
+        "name": "Mechanical / Office",
+        "use": "mechanical",
+        "area_m2": 120,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              18,
+              10
+            ],
+            [
+              18,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "catalog_version": "1.0.0",
+  "building_count": 2,
+  "buildings": [
+    {
+      "building_id": "eu_colocation_2000kw_002",
+      "path": "buildings/eu_colocation_2000kw_002",
+      "name": "Synthetic colocation data centre, 2 MW class",
+      "building_type": "data_center",
+      "region": "EU",
+      "country_code": "NL",
+      "data_origin": "synthetic",
+      "service_level": "MV",
+      "nominal_voltage_v": "400Y/230",
+      "frequency_hz": 50,
+      "floor_area_m2": 1200,
+      "it_load_kw": 1200,
+      "peak_demand_kw": 1985.4,
+      "total_connected_load_kw": 2950.0,
+      "power_bracket": "1-5MW",
+      "import_limit_kw": 2000,
+      "export_limit_kw": 300,
+      "pv_kwp": 500,
+      "bess_kwh": 2000,
+      "bess_kw": 1000,
+      "ev_charging_kw": 410,
+      "profile_interval_minutes": 15,
+      "profile_period": [
+        "2025-01-01T00:00:00Z",
+        "2025-12-31T23:45:00Z"
+      ],
+      "license": "CC-BY-4.0",
+      "source_url": null
+    },
+    {
+      "building_id": "eu_edge_dc_0800kw_001",
+      "path": "buildings/eu_edge_dc_0800kw_001",
+      "name": "Synthetic edge data centre, 800 kW class",
+      "building_type": "data_center",
+      "region": "EU",
+      "country_code": "DE",
+      "data_origin": "synthetic",
+      "service_level": "MV",
+      "nominal_voltage_v": "400Y/230",
+      "frequency_hz": 50,
+      "floor_area_m2": 600,
+      "it_load_kw": 500,
+      "peak_demand_kw": 734.05,
+      "total_connected_load_kw": 1015.0,
+      "power_bracket": "<1MW",
+      "import_limit_kw": 800,
+      "export_limit_kw": 0,
+      "pv_kwp": 250,
+      "bess_kwh": 500,
+      "bess_kw": 250,
+      "ev_charging_kw": 88,
+      "profile_interval_minutes": 15,
+      "profile_period": [
+        "2025-01-01T00:00:00Z",
+        "2025-12-31T23:45:00Z"
+      ],
+      "license": "CC-BY-4.0",
+      "source_url": null
+    }
+  ]
+}

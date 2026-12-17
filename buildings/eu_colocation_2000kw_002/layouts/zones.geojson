@@ -1,0 +1,191 @@
+{
+  "type": "FeatureCollection",
+  "crs_note": "Local engineering coordinates in metres (origin = building SW corner). Not WGS84; see docs/formats.md.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "data_hall_a",
+        "name": "Data Hall A",
+        "use": "data_hall",
+        "area_m2": 375,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              15
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              25,
+              30
+            ],
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "data_hall_b",
+        "name": "Data Hall B",
+        "use": "data_hall",
+        "area_m2": 375,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "electrical_room",
+        "name": "Electrical Room",
+        "use": "electrical",
+        "area_m2": 225,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              15
+            ],
+            [
+              40,
+              15
+            ],
+            [
+              40,
+              30
+            ],
+            [
+              25,
+              30
+            ],
+            [
+              25,
+              15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "mechanical",
+        "name": "Mechanical",
+        "use": "mechanical",
+        "area_m2": 150,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              5
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              15
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              25,
+              5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "office_noc",
+        "name": "Office / NOC",
+        "use": "office",
+        "area_m2": 75,
+        "level": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              25,
+              5
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

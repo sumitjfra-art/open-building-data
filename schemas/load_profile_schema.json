@@ -1,0 +1,60 @@
+{
+  "title": "Time-series profiles (profiles/*.csv or *.parquet)",
+  "description": "Frictionless Table Schema style, one entry per profile kind. All files: first column timestamp_utc, ISO 8601 UTC with Z suffix, interval-start convention, strictly increasing, fixed step = metadata.profiles.interval_minutes, no gaps, no missing values. Values are interval-average power. Sign convention: load_positive (consumption and BESS charging > 0; PV generation > 0 in its own column). A file may be .csv or .parquet with the same stem and columns.",
+  "timestamp": { "name": "timestamp_utc", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+  "profiles": {
+    "total_load_15min": {
+      "required": true,
+      "description": "Building load at the point of common coupling, excluding EV charging, PV and BESS.",
+      "fields": [
+        { "name": "active_power_kw", "unit": "kW", "required": true, "minimum": 0 },
+        { "name": "reactive_power_kvar", "unit": "kVAR", "required": true },
+        { "name": "voltage_v", "unit": "V", "required": false, "minimum": 0 },
+        { "name": "ambient_temp_c", "unit": "degC", "required": false, "minimum": -50, "maximum": 60 }
+      ]
+    },
+    "submeter_hvac": {
+      "required": false,
+      "description": "Cooling and mechanical sub-metering. Subset of total_load_15min.",
+      "fields": [
+        { "name": "cooling_kw", "unit": "kW", "required": true, "minimum": 0 },
+        { "name": "pumps_fans_kw", "unit": "kW", "required": false, "minimum": 0 }
+      ]
+    },
+    "it_load": {
+      "required": false,
+      "description": "IT load at UPS output (data centres). Subset of total_load_15min.",
+      "fields": [
+        { "name": "it_power_kw", "unit": "kW", "required": true, "minimum": 0 }
+      ]
+    },
+    "pv_generation": {
+      "required": "if metadata.der.pv",
+      "fields": [
+        { "name": "pv_ac_kw", "unit": "kW", "required": true, "minimum": 0, "maximum_ref": "der.pv.ac_kw" },
+        { "name": "irradiance_poa_wm2", "unit": "W/m2", "required": false, "minimum": 0, "maximum": 1500 }
+      ]
+    },
+    "bess": {
+      "required": "if metadata.der.bess",
+      "fields": [
+        { "name": "bess_power_kw", "unit": "kW", "required": true, "abs_maximum_ref": "der.bess.power_kw", "description": "+ charging, - discharging (AC side)" },
+        { "name": "bess_soc_pct", "unit": "%", "required": true, "minimum": 0, "maximum": 100 }
+      ]
+    },
+    "ev_charging": {
+      "required": "if metadata.der.ev",
+      "fields": [
+        { "name": "ev_power_kw", "unit": "kW", "required": true, "minimum": 0, "maximum_ref": "der.ev.chargers.total_kw" },
+        { "name": "ev_sessions_active", "unit": "count", "required": false, "minimum": 0 }
+      ]
+    },
+    "grid_exchange": {
+      "required": false,
+      "description": "Net site exchange: total_load + ev + bess - pv. Positive = import. If present, it must match that sum within 1 kW.",
+      "fields": [
+        { "name": "grid_power_kw", "unit": "kW", "required": true }
+      ]
+    }
+  }
+}

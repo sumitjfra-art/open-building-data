@@ -1,0 +1,27 @@
+{
+  "title": "Electrical load list (electrical/load_list.csv)",
+  "description": "Frictionless Table Schema style. One row per equipment group. connected_kw = qty * rated_kw_each; demand_kw = connected_kw * demand_factor (tolerance 0.5 kW). PV inverters and BESS power conversion are not rows here: they are described in metadata.der. BESS auxiliaries (HVAC, controls) are rows with category bess_aux.",
+  "primaryKey": "asset_id",
+  "fields": [
+    { "name": "asset_id", "type": "string", "constraints": { "required": true, "unique": true, "pattern": "^[A-Z0-9][A-Z0-9-]*$" } },
+    { "name": "category", "type": "string", "constraints": { "required": true, "enum": ["it", "ups_loss", "cooling", "mechanical", "lighting", "auxiliary", "ev_charging", "bess_aux", "other"] } },
+    { "name": "zone", "type": "string", "constraints": { "required": true } },
+    { "name": "equipment_name", "type": "string", "constraints": { "required": true } },
+    { "name": "voltage_v", "type": "integer", "unit": "V", "constraints": { "required": true, "enum": [230, 400, 690, 800] } },
+    { "name": "phase", "type": "string", "constraints": { "required": true, "enum": ["1P", "3P", "DC"] } },
+    { "name": "qty", "type": "integer", "constraints": { "required": true, "minimum": 1 } },
+    { "name": "rated_kw_each", "type": "number", "unit": "kW", "constraints": { "required": true, "minimum": 0 } },
+    { "name": "power_factor", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 1 } },
+    { "name": "duty_cycle", "type": "string", "constraints": { "required": true, "enum": ["Continuous", "Intermittent", "Standby"] } },
+    { "name": "redundancy", "type": "string", "constraints": { "required": true, "enum": ["N", "N+1", "N+2", "2N", "2N+1"] } },
+    { "name": "demand_factor", "type": "number", "constraints": { "required": true, "minimum": 0, "maximum": 1 } },
+    { "name": "connected_kw", "type": "number", "unit": "kW", "constraints": { "required": true, "minimum": 0 } },
+    { "name": "demand_kw", "type": "number", "unit": "kW", "constraints": { "required": true, "minimum": 0 } },
+    { "name": "ups_backed", "type": "boolean", "constraints": { "required": true } }
+  ],
+  "rules": {
+    "connected_kw": "qty * rated_kw_each",
+    "demand_kw": "connected_kw * demand_factor",
+    "tolerance_kw": 0.5
+  }
+}

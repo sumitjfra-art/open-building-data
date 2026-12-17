@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "building_id": "eu_colocation_2000kw_002",
+  "name": "Synthetic colocation data centre, 2 MW class",
+  "region": "EU",
+  "country_code": "NL",
+  "building_type": "data_center",
+  "data_origin": "synthetic",
+  "floor_area_m2": 1200,
+  "nominal_voltage_v": "400Y/230",
+  "frequency_hz": 50,
+  "service_level": "MV",
+  "mv_voltage_kv": 10,
+  "it_load_kw": 1200,
+  "design_pue": 1.35,
+  "total_connected_load_kw": 2950.0,
+  "peak_demand_kw": 1985.4,
+  "grid": {
+    "import_limit_kw": 2000,
+    "export_limit_kw": 300,
+    "site_power_factor": 0.95
+  },
+  "der": {
+    "pv": {
+      "dc_kwp": 500,
+      "ac_kw": 420,
+      "mounting": "roof",
+      "tilt_deg": 10,
+      "azimuth_deg": 180
+    },
+    "bess": {
+      "energy_kwh": 2000,
+      "power_kw": 1000,
+      "chemistry": "LFP",
+      "round_trip_efficiency": 0.9,
+      "soc_min_pct": 10,
+      "soc_max_pct": 90,
+      "dispatch_strategy": "peak_shaving"
+    },
+    "ev": {
+      "chargers": [
+        {
+          "type": "DC",
+          "power_kw": 150,
+          "qty": 2
+        },
+        {
+          "type": "AC",
+          "power_kw": 11,
+          "qty": 10
+        }
+      ],
+      "load_management": true
+    }
+  },
+  "profiles": {
+    "interval_minutes": 15,
+    "timezone": "UTC",
+    "start_utc": "2025-01-01T00:00:00Z",
+    "end_utc": "2025-12-31T23:45:00Z",
+    "sign_convention": "load_positive"
+  },
+  "source_license": "CC-BY-4.0",
+  "generator": "scripts/generate_synthetic.py",
+  "notes": "SYNTHETIC sample. Not a real site. Weather, PV, EV and load shapes are simple parametric models. BESS dispatch: peak shaving to 1247.0 kW with PV-surplus and night charging."
+}
