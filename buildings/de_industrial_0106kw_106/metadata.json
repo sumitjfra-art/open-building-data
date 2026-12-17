@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "building_id": "de_industrial_0106kw_106",
+  "name": "Industrial plant LG 6 (Zenodo 3899018, 2016)",
+  "region": "EU",
+  "country_code": "DE",
+  "building_type": "industrial",
+  "data_origin": "measured",
+  "nominal_voltage_v": "400Y/230",
+  "nominal_voltage_basis": "assumed_national_standard",
+  "frequency_hz": 50,
+  "service_level": "unknown",
+  "peak_demand_kw": 105.96,
+  "peak_demand_basis": "measured_profile",
+  "profiles": {
+    "interval_minutes": 15,
+    "timezone": "UTC",
+    "start_utc": "2015-12-31T23:00:00Z",
+    "end_utc": "2016-12-31T22:45:00Z",
+    "sign_convention": "load_positive"
+  },
+  "source_license": "CC-BY-4.0",
+  "source_url": "https://zenodo.org/records/3899018",
+  "source_doi": "10.5281/zenodo.3899018",
+  "attribution": "Braeuer, F. (2020). Load profile data of 50 industrial plants in Germany for one year. Zenodo. https://doi.org/10.5281/zenodo.3899018",
+  "source_files": [
+    {
+      "file": "LoadProfile_20IPs_2016.csv",
+      "column": "LG 6",
+      "md5": "9552cb604242bb4aa778c76d574f93e8"
+    }
+  ],
+  "source_timezone_handling": "Source: Europe/Berlin local time, interval-end labels. Converted to UTC interval-start. Dropped 4 rows at non-existent local times 02:15-03:00 on 27.03.2016 (values all zero in source). ' b' rows read as CET second occurrence on 30.10.2016.",
+  "notes": "Measured. Active power only. No load list, layout, grid or DER data in source."
+}

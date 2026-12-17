@@ -60,6 +60,27 @@ open-building-data/
 
 Both: 400Y/230 V, 50 Hz, MV service, 15-min profiles for 2025 (35 040 rows).
 
+## Real datasets
+
+### Zenodo 10.5281/zenodo.3899018 — 50 German industrial plants
+
+- **Source:** <https://zenodo.org/records/3899018> (DOI `10.5281/zenodo.3899018`),
+  files `LoadProfile_20IPs_2016.csv` (md5 `9552cb604242bb4aa778c76d574f93e8`)
+  and `LoadProfile_30IPs_2017.csv` (md5 `a79655288e18f84dddb242134353ab2f`).
+- **Licence:** CC-BY-4.0.
+- **Attribution:** Braeuer, F. (2020). Load profile data of 50 industrial plants
+  in Germany for one year. Zenodo. <https://doi.org/10.5281/zenodo.3899018>
+- **Timezone rule:** timestamps are Europe/Berlin local time (`DD.MM.YYYY HH:MM:SS`),
+  interval-end labels. The four non-existent spring-forward rows (02:15–03:00
+  on the last Sunday of March) are dropped; fall-back ` b` rows are the CET
+  second occurrence. Converted to UTC interval-start (minus 15 minutes); gaps
+  or duplicates stop the file without filling or interpolating. The 2017 file's
+  100 trailing all-blank rows are dropped. The exact per-file facts are in
+  `source_timezone_handling`.
+- **Status:** 50 buildings imported: 2016 (20 plants, 35 136 rows,
+  `2015-12-31T23:00:00Z` .. `2016-12-31T22:45:00Z`) and 2017 (30 plants,
+  34 940 rows, `2016-12-31T23:00:00Z` .. `2017-12-30T21:45:00Z`).
+
 ## Scope-sizing method
 
 `scripts/scope_sizing.py` compares grid-connection cases for each building:

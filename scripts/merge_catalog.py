@@ -29,6 +29,7 @@ def build(root: Path) -> dict:
         md = json.loads(md_path.read_text())
         der = md.get("der", {})
         ev = der.get("ev")
+        grid = md.get("grid") or {}
         entries.append({
             "building_id": md["building_id"],
             "path": md_path.parent.relative_to(root).as_posix(),
@@ -40,13 +41,13 @@ def build(root: Path) -> dict:
             "service_level": md["service_level"],
             "nominal_voltage_v": md["nominal_voltage_v"],
             "frequency_hz": md["frequency_hz"],
-            "floor_area_m2": md["floor_area_m2"],
+            "floor_area_m2": md.get("floor_area_m2"),
             "it_load_kw": md.get("it_load_kw"),
             "peak_demand_kw": md["peak_demand_kw"],
-            "total_connected_load_kw": md["total_connected_load_kw"],
+            "total_connected_load_kw": md.get("total_connected_load_kw"),
             "power_bracket": bracket(md["peak_demand_kw"]),
-            "import_limit_kw": md["grid"]["import_limit_kw"],
-            "export_limit_kw": md["grid"]["export_limit_kw"],
+            "import_limit_kw": grid.get("import_limit_kw"),
+            "export_limit_kw": grid.get("export_limit_kw"),
             "pv_kwp": der.get("pv", {}).get("dc_kwp", 0),
             "bess_kwh": der.get("bess", {}).get("energy_kwh", 0),
             "bess_kw": der.get("bess", {}).get("power_kw", 0),
@@ -72,7 +73,7 @@ def main():
             return 1
         print("catalog.json is up to date.")
         return 0
-    out.write_text(text)
+    out.write_text(text, newline="\n")
     print(f"Wrote {out} ({text.count('building_id')} buildings)")
     return 0
 

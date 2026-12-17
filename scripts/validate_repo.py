@@ -254,9 +254,11 @@ def shoelace(ring):
 
 
 def check_layouts(bid, bdir, md, rep):
+    measured = bool(md and md.get("peak_demand_basis") == "measured_profile")
     lay = bdir / "layouts"
     if not lay.exists():
-        rep.warn(bid, "no layouts/ folder")
+        if not measured:
+            rep.warn(bid, "no layouts/ folder")
         return
     gj = lay / "zones.geojson"
     if gj.exists():
@@ -285,10 +287,12 @@ def check_layouts(bid, bdir, md, rep):
                 total += a
                 if "area_m2" in props and not math.isclose(a, props["area_m2"], rel_tol=0.01):
                     rep.err(bid, f"zones.geojson {props.get('name')}: area_m2 {props['area_m2']} != polygon area {a:.1f}")
-            if md and total > md["floor_area_m2"] * 1.05:
-                rep.warn(bid, f"zones total {total:.0f} m2 > floor_area_m2 {md['floor_area_m2']}")
+            floor_area = md.get("floor_area_m2") if md else None
+            if floor_area is not None and total > floor_area * 1.05:
+                rep.warn(bid, f"zones total {total:.0f} m2 > floor_area_m2 {floor_area}")
     else:
-        rep.warn(bid, "layouts/zones.geojson missing")
+        if not measured:
+            rep.warn(bid, "layouts/zones.geojson missing")
     for svg in list(lay.glob("*.svg")) + list((bdir / "electrical").glob("*.svg")):
         try:
             ET.parse(svg)
@@ -325,8 +329,19 @@ def main():
     for bdir in bdirs:
         bid = bdir.name
         md = check_metadata(bid, bdir, md_schema, rep)
-        check_load_list(bid, bdir, ll_schema, md, rep)
-        check_profiles(bid, bdir, pr_schema, md, rep)
+        measured = bool(md and md.get("peak_demand_basis") == "measured_profile")
+        if measured:
+            if (bdir / "electrical" / "load_list.csv").exists():
+                rep.err(bid, "electrical/load_list.csv must not exist when peak_demand_basis=measured_profile")
+        else:
+            check_load_list(bid, bdir, ll_schema, md, rep)
+        loaded = check_profiles(bid, bdir, pr_schema, md, rep)
+        if measured:
+            ap = loaded.get(("total_load_15min", "active_power_kw")) if loaded else None
+            if ap is not None:
+                peak = float(ap.max())
+                if abs(md.get("peak_demand_kw", -1) - peak) > 1:
+                    rep.err(bid, f"metadata.peak_demand_kw {md.get('peak_demand_kw')} != measured profile max {peak:.2f}")
         check_layouts(bid, bdir, md, rep)
 
     for w in rep.warnings:

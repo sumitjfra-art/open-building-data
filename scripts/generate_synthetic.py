@@ -277,6 +277,7 @@ def write_metadata(spec, ll, out, target):
         "design_pue": spec["design_pue"],
         "total_connected_load_kw": round(float(ll.connected_kw.sum()), 2),
         "peak_demand_kw": round(float(ll.demand_kw.sum()), 2),
+        "peak_demand_basis": "load_list",
         "grid": spec["grid"],
         "der": spec["der"],
         "profiles": {"interval_minutes": INTERVAL_MIN, "timezone": "UTC",

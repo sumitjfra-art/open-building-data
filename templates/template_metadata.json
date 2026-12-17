@@ -15,6 +15,7 @@
   "design_pue": 1.4,
   "total_connected_load_kw": 0,
   "peak_demand_kw": 0,
+  "peak_demand_basis": "load_list",
   "grid": { "import_limit_kw": 0, "export_limit_kw": 0, "site_power_factor": 0.95 },
   "der": {
     "pv": { "dc_kwp": 0, "ac_kw": 0, "mounting": "roof", "tilt_deg": 15, "azimuth_deg": 180 },
