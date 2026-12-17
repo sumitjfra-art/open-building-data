@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphify — segmentation-engine</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d0d0d;color:#e0e0e0;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+header{background:#111;border-bottom:2px solid #3DCD58;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+header h1{font-size:15px;font-weight:700;color:#3DCD58;letter-spacing:.05em}
+header .badge{background:#3DCD58;color:#000;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.stats{margin-left:auto;font-size:12px;color:#888;display:flex;gap:16px}
+.stat-val{color:#e0e0e0;font-weight:600}
+.layout{display:flex;flex:1;overflow:hidden}
+#canvas{flex:1;background:#0d0d0d;position:relative;overflow:hidden}
+svg{width:100%;height:100%}
+.sidebar{width:260px;background:#111;border-left:1px solid #222;overflow-y:auto;flex-shrink:0}
+.sidebar-section{border-bottom:1px solid #1e1e1e;padding:14px 16px}
+.sidebar-section h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#3DCD58;margin-bottom:10px}
+/* predictions */
+.pred{padding:8px 0;border-bottom:1px solid #1a1a1a}
+.pred:last-child{border-bottom:none}
+.pred-rank{font-size:10px;color:#555;margin-bottom:2px}
+.pred-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.pred-bar-bg{height:3px;background:#222;border-radius:2px;margin-bottom:3px}
+.pred-bar{height:3px;background:#3DCD58;border-radius:2px}
+.pred-meta{font-size:10px;color:#555}
+/* state channels */
+.state-channel{font-size:11px;padding:3px 0;color:#bbb;display:flex;gap:6px;align-items:center}
+.state-dot{width:6px;height:6px;border-radius:50%;background:#3DCD58;flex-shrink:0}
+/* legend */
+.legend-item{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:6px}
+.legend-shape{width:24px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+/* node detail */
+#node-detail{display:none;padding:14px 16px;border-bottom:1px solid #1e1e1e}
+#node-detail h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#3DCD58;margin-bottom:10px}
+.nd-name{font-size:13px;font-weight:600;margin-bottom:5px;line-height:1.4}
+.nd-badge{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;margin-bottom:6px;margin-right:4px}
+.nd-state-label{font-size:10px;color:#555;margin-bottom:3px;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.nd-state-val{font-size:11px;color:#bbb}
+/* no predictions */
+.no-pred{font-size:11px;color:#444;font-style:italic}
+/* tooltip */
+#tooltip{position:absolute;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px 12px;font-size:11px;pointer-events:none;display:none;z-index:100;max-width:200px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>⬡ graphify</h1>
+  <span class="badge">LangGraph-style</span>
+  <span style="font-size:12px;color:#666">segmentation-engine</span>
+  <div class="stats">
+    <span><span class="stat-val">10</span> nodes</span>
+    <span><span class="stat-val">10</span> edges</span>
+    <span><span class="stat-val">0</span> cycles</span>
+    <span><span class="stat-val">4</span> state channels</span>
+    <span style="color:#3DCD58"><span class="stat-val">80%</span> done</span>
+  </div>
+</header>
+<div class="layout">
+  <div id="canvas"><svg id="svg"></svg></div>
+  <div id="tooltip"></div>
+  <div class="sidebar">
+    <!-- Node detail (shown on click) -->
+    <div id="node-detail">
+      <h3>Selected Node</h3>
+      <div class="nd-name" id="nd-name"></div>
+      <div id="nd-badges"></div>
+      <div class="nd-state-label">Reads from state</div>
+      <div class="nd-state-val" id="nd-reads"></div>
+      <div class="nd-state-label">Writes to state</div>
+      <div class="nd-state-val" id="nd-writes"></div>
+    </div>
+    <!-- Predictions -->
+    <div class="sidebar-section">
+      <h3>Next-Step Predictions</h3>
+      <p class="no-pred">Run more projects to build the pattern database.</p>
+    </div>
+    <!-- State channels -->
+    <div class="sidebar-section">
+      <h3>State Channels (4)</h3>
+      <div class="state-channel"><div class="state-dot"></div><span>charts</span></div>
+<div class="state-channel"><div class="state-dot"></div><span>docx_file</span></div>
+<div class="state-channel"><div class="state-dot"></div><span>market_sizing</span></div>
+<div class="state-channel"><div class="state-dot"></div><span>screening_df</span></div>
+    </div>
+    <!-- Legend -->
+    <div class="sidebar-section">
+      <h3>Node Shapes</h3>
+      <div class="legend-item"><div class="legend-shape"><svg width="24" height="16"><rect x="1" y="2" width="22" height="12" rx="0" fill="#444" stroke="#777" stroke-width="1"/></svg></div><span>Tool (deterministic)</span></div>
+      <div class="legend-item"><div class="legend-shape"><svg width="24" height="16"><rect x="1" y="2" width="22" height="12" rx="5" fill="#444" stroke="#777" stroke-width="1"/></svg></div><span>LLM (generative)</span></div>
+      <div class="legend-item"><div class="legend-shape"><svg width="24" height="16"><polygon points="12,1 23,8 12,15 1,8" fill="#444" stroke="#777" stroke-width="1"/></svg></div><span>Router (conditional)</span></div>
+      <div class="legend-item"><div class="legend-shape"><svg width="24" height="16"><polygon points="6,2 18,2 23,8 18,14 6,14 1,8" fill="#444" stroke="#aaa" stroke-width="1" stroke-dasharray="3,2"/></svg></div><span>Human checkpoint</span></div>
+      <div class="legend-item"><div class="legend-shape"><svg width="24" height="16"><ellipse cx="12" cy="8" rx="11" ry="6" fill="#444" stroke="#777" stroke-width="1"/></svg></div><span>Aggregator (merge)</span></div>
+      <h3 style="margin-top:12px">Edge Types</h3>
+      <div class="legend-item"><svg width="30" height="12"><line x1="0" y1="6" x2="25" y2="6" stroke="#888" stroke-width="1.5"/><polygon points="25,3 30,6 25,9" fill="#888"/></svg><span>Direct</span></div>
+      <div class="legend-item"><svg width="30" height="12"><line x1="0" y1="6" x2="25" y2="6" stroke="#E8A020" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="25,3 30,6 25,9" fill="#E8A020"/></svg><span>Conditional</span></div>
+      <div class="legend-item"><svg width="30" height="12"><path d="M0,6 Q15,-4 30,6" stroke="#9B59B6" stroke-width="1.5" fill="none" stroke-dasharray="6,3"/></svg><span>Loop-back / cycle</span></div>
+    </div>
+    <!-- Type colours -->
+    <div class="sidebar-section">
+      <h3>Task Types</h3>
+      <div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#1F3864;flex-shrink:0"></div><span style="font-size:11px">Data Analysis</span></div>
+<div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#2E75B6;flex-shrink:0"></div><span style="font-size:11px">Data Ingestion</span></div>
+<div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#C00000;flex-shrink:0"></div><span style="font-size:11px">Data Validation</span></div>
+<div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#3DCD58;flex-shrink:0"></div><span style="font-size:11px">Document Build</span></div>
+<div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#E74C3C;flex-shrink:0"></div><span style="font-size:11px">Verification</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const G = {"project_id": "segmentation-engine", "generated_at": "2026-12-17T16:44:30.502936Z", "entry_node": "1", "end_nodes": ["10"], "state_channels": ["charts", "docx_file", "market_sizing", "screening_df"], "stats": {"total_nodes": 10, "total_edges": 10, "cycles": 0, "state_channels": 4, "completed": 8, "pct_done": 80}, "nodes": [{"id": "1", "name": "Import measured profiles (Zenodo 3899018)", "type": "data_ingestion", "class": "tool", "shape": "rect", "color": "#2E75B6", "type_label": "Data Ingestion", "class_label": "TOOL", "status": "completed", "description": "import_zenodo_3899018.py: read CSV, convert to UTC, write parquet", "state_reads": [], "state_writes": ["screening_df"]}, {"id": "2", "name": "Validate repository", "type": "data_validation", "class": "router", "shape": "diamond", "color": "#C00000", "type_label": "Data Validation", "class_label": "ROUTER", "status": "completed", "description": "validate_repo.py: schema, units, timestamps; fail stops pipeline", "state_reads": [], "state_writes": []}, {"id": "3", "name": "Scope sizing per building", "type": "data_analysis", "class": "tool", "shape": "rect", "color": "#1F3864", "type_label": "Data Analysis", "class_label": "TOOL", "status": "completed", "description": "scope_sizing.py: compute TX, ACB, UPS for scenarios A-D, L", "state_reads": ["market_sizing"], "state_writes": []}, {"id": "4", "name": "Extract load-shape features", "type": "data_analysis", "class": "tool", "shape": "rect", "color": "#1F3864", "type_label": "Data Analysis", "class_label": "TOOL", "status": "completed", "description": "segment_buildings.py: calculate load factor, base ratio, night/day, weekend, seasonality", "state_reads": [], "state_writes": []}, {"id": "5", "name": "Flag duplicate profiles", "type": "data_validation", "class": "router", "shape": "diamond", "color": "#C00000", "type_label": "Data Validation", "class_label": "ROUTER", "status": "completed", "description": "verify: identical profiles excluded from clustering", "state_reads": [], "state_writes": []}, {"id": "6", "name": "Cluster + archetype labels", "type": "data_analysis", "class": "tool", "shape": "rect", "color": "#1F3864", "type_label": "Data Analysis", "class_label": "TOOL", "status": "completed", "description": "k-means by silhouette, Ward ARI check, rule archetypes, size brackets", "state_reads": [], "state_writes": []}, {"id": "7", "name": "Link segments to sizing outcomes", "type": "data_analysis", "class": "aggregator", "shape": "ellipse", "color": "#1F3864", "type_label": "Data Analysis", "class_label": "AGGREGATOR", "status": "completed", "description": "aggregator: merge features with scope_sizing.json: TX step, BESS hours, EV room, PV coincidence", "state_reads": ["market_sizing"], "state_writes": []}, {"id": "8", "name": "Segmentation report + charts", "type": "document_build", "class": "tool", "shape": "rect", "color": "#3DCD58", "type_label": "Document Build", "class_label": "TOOL", "status": "completed", "description": "report.md, segments.json, PNG plot", "state_reads": ["charts", "docx_file"], "state_writes": []}, {"id": "9", "name": "Review segments (SJ)", "type": "verification", "class": "human", "shape": "hexagon", "color": "#E74C3C", "type_label": "Verification", "class_label": "HUMAN", "status": "pending", "description": "human review of segment names and thresholds", "state_reads": [], "state_writes": []}, {"id": "10", "name": "Per-segment PV/BESS/EV scenario sizing", "type": "data_analysis", "class": "tool", "shape": "rect", "color": "#1F3864", "type_label": "Data Analysis", "class_label": "TOOL", "status": "pending", "description": "model scenarios B-D per segment archetype for measured plants", "state_reads": ["market_sizing"], "state_writes": []}], "edges": [{"from": "1", "to": "2", "type": "conditional", "label": "validates"}, {"from": "2", "to": "3", "type": "direct", "label": ""}, {"from": "3", "to": "4", "type": "direct", "label": ""}, {"from": "3", "to": "5", "type": "conditional", "label": "validates"}, {"from": "4", "to": "5", "type": "conditional", "label": "validates"}, {"from": "5", "to": "6", "type": "direct", "label": ""}, {"from": "6", "to": "7", "type": "direct", "label": ""}, {"from": "7", "to": "8", "type": "direct", "label": ""}, {"from": "8", "to": "9", "type": "direct", "label": ""}, {"from": "9", "to": "10", "type": "direct", "label": ""}], "predictions": []};
+
+const svg = d3.select("#svg");
+const wrap = document.getElementById("canvas");
+let W = wrap.clientWidth, H = wrap.clientHeight;
+
+// ── Defs: arrowheads (one per colour) ─────────────────────────────────────────
+const defs = svg.append("defs");
+[["arrow-grey","#888"],["arrow-amber","#E8A020"],["arrow-purple","#9B59B6"]].forEach(([id,col])=>{
+  defs.append("marker").attr("id",id).attr("viewBox","0 -5 10 10")
+    .attr("refX",18).attr("refY",0).attr("markerWidth",6).attr("markerHeight",6)
+    .attr("orient","auto").append("path").attr("d","M0,-5L10,0L0,5").attr("fill",col);
+});
+
+const g = svg.append("g");
+svg.call(d3.zoom().scaleExtent([0.15,4]).on("zoom", e=>g.attr("transform",e.transform)));
+
+// ── Force simulation ───────────────────────────────────────────────────────────
+const nodes = G.nodes.map(n=>({...n}));
+const nodeById = new Map(nodes.map(n=>[n.id,n]));
+
+const links = G.edges.map(e=>({
+  ...e,
+  source: e.from,
+  target: e.to,
+}));
+
+const sim = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d=>d.id).distance(d=>d.type==="loop_back"?200:110).strength(0.7))
+  .force("charge", d3.forceManyBody().strength(-350))
+  .force("center", d3.forceCenter(W/2, H/2))
+  .force("collide", d3.forceCollide(40));
+
+// ── Draw edges ─────────────────────────────────────────────────────────────────
+const edgeG = g.append("g").attr("class","edges");
+
+const edgeSel = edgeG.selectAll("g.edge")
+  .data(links).enter().append("g").attr("class","edge");
+
+edgeSel.append("path")
+  .attr("fill","none")
+  .attr("stroke", d=> d.type==="conditional"?"#E8A020":d.type==="loop_back"?"#9B59B6":"#555")
+  .attr("stroke-width", 1.5)
+  .attr("stroke-dasharray", d=>d.type==="conditional"?"5,3":d.type==="loop_back"?"7,4":null)
+  .attr("marker-end", d=>d.type==="conditional"?"url(#arrow-amber)":d.type==="loop_back"?"url(#arrow-purple)":"url(#arrow-grey)");
+
+// Edge label
+edgeSel.append("text")
+  .attr("font-size","8px").attr("fill","#888").attr("text-anchor","middle")
+  .text(d=>d.label||"");
+
+// ── Draw nodes ─────────────────────────────────────────────────────────────────
+const nodeG = g.append("g").attr("class","nodes");
+
+const nodeSel = nodeG.selectAll("g.node")
+  .data(nodes).enter().append("g").attr("class","node")
+  .style("cursor","pointer")
+  .call(d3.drag()
+    .on("start",(ev,d)=>{if(!ev.active)sim.alphaTarget(0.3).restart();d.fx=d.x;d.fy=d.y;})
+    .on("drag", (ev,d)=>{d.fx=ev.x;d.fy=ev.y;})
+    .on("end",  (ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null;})
+  )
+  .on("click",(ev,d)=>showDetail(d))
+  .on("mouseenter",(ev,d)=>showTooltip(ev,d))
+  .on("mouseleave",()=>hideTooltip());
+
+// Shape by class
+function addShape(sel){
+  sel.each(function(d){
+    const el = d3.select(this);
+    const opacity = d.status==="pending"?0.28:d.status==="in_progress"?0.65:1;
+    const stroke  = d.status==="in_progress"?"#fff":d.color;
+    const sw = d.status==="in_progress"?2:1.5;
+    const cls = d.class||"tool";
+
+    if(cls==="router"){
+      el.append("polygon").attr("points","-20,0 0,-14 20,0 0,14")
+        .attr("fill",d.color).attr("opacity",opacity).attr("stroke",stroke).attr("stroke-width",sw);
+    } else if(cls==="human"){
+      el.append("polygon").attr("points","-18,-8 18,-8 24,0 18,8 -18,8 -24,0")
+        .attr("fill",d.color).attr("opacity",opacity).attr("stroke",stroke).attr("stroke-width",sw)
+        .attr("stroke-dasharray","4,2");
+    } else if(cls==="aggregator"){
+      el.append("ellipse").attr("rx",20).attr("ry",13)
+        .attr("fill",d.color).attr("opacity",opacity).attr("stroke",stroke).attr("stroke-width",sw);
+    } else if(cls==="llm"){
+      el.append("rect").attr("x",-20).attr("y",-12).attr("width",40).attr("height",24).attr("rx",8)
+        .attr("fill",d.color).attr("opacity",opacity).attr("stroke",stroke).attr("stroke-width",sw);
+    } else { // tool (rect)
+      el.append("rect").attr("x",-20).attr("y",-12).attr("width",40).attr("height",24).attr("rx",2)
+        .attr("fill",d.color).attr("opacity",opacity).attr("stroke",stroke).attr("stroke-width",sw);
+    }
+    // ID label
+    el.append("text").attr("text-anchor","middle").attr("dominant-baseline","central")
+      .attr("font-size","9px").attr("fill","#fff").attr("font-weight","700")
+      .attr("pointer-events","none").text(d.id);
+  });
+}
+nodeSel.call(addShape);
+
+// Entry ▶ marker
+nodeSel.filter(d=>d.id===G.entry_node)
+  .append("text").attr("x",22).attr("y",-14).attr("font-size","10px").attr("fill","#3DCD58").text("▶");
+
+// Exit ⏹ markers
+const exitSet = new Set(G.end_nodes);
+nodeSel.filter(d=>exitSet.has(d.id))
+  .append("text").attr("x",22).attr("y",14).attr("font-size","9px").attr("fill","#E74C3C").text("⏹");
+
+// ── Tick ───────────────────────────────────────────────────────────────────────
+sim.on("tick",()=>{
+  edgeSel.select("path").attr("d", d=>{
+    const sx=d.source.x, sy=d.source.y, tx=d.target.x, ty=d.target.y;
+    if(d.type==="loop_back"){
+      // Curved arc that loops around (above) the straight line
+      const mx=(sx+tx)/2, my=(sy+ty)/2 - 60;
+      return `M${sx},${sy} Q${mx},${my} ${tx},${ty}`;
+    }
+    return `M${sx},${sy} L${tx},${ty}`;
+  });
+  edgeSel.select("text").attr("x", d=>{
+    if(d.type==="loop_back") return (d.source.x+d.target.x)/2;
+    return (d.source.x+d.target.x)/2;
+  }).attr("y", d=>{
+    if(d.type==="loop_back") return (d.source.y+d.target.y)/2 - 35;
+    return (d.source.y+d.target.y)/2 - 6;
+  });
+  nodeSel.attr("transform", d=>`translate(${d.x},${d.y})`);
+});
+
+// ── Interactions ───────────────────────────────────────────────────────────────
+function showDetail(d){
+  document.getElementById("node-detail").style.display="block";
+  document.getElementById("nd-name").textContent=`#${d.id} — ${d.name}`;
+  const badges = document.getElementById("nd-badges");
+  badges.innerHTML=`
+    <span class="nd-badge" style="background:${d.color};color:#fff">${d.type_label}</span>
+    <span class="nd-badge" style="background:#222;color:#aaa;border:1px solid #444">${d.class_label}</span>
+    <span class="nd-badge" style="background:#111;color:${d.status==='completed'?'#3DCD58':d.status==='in_progress'?'#E8A020':'#666'};border:1px solid #333">${d.status}</span>`;
+  document.getElementById("nd-reads").textContent=(d.state_reads&&d.state_reads.length)?d.state_reads.join(", "):"—";
+  document.getElementById("nd-writes").textContent=(d.state_writes&&d.state_writes.length)?d.state_writes.join(", "):"—";
+}
+
+const tip = document.getElementById("tooltip");
+function showTooltip(ev,d){
+  tip.style.display="block";
+  tip.innerHTML=`<strong>#${d.id}</strong> ${d.name}<br><span style="color:#888">${d.type_label} · ${d.class_label}</span>`;
+  tip.style.left=(ev.offsetX+14)+"px";
+  tip.style.top=(ev.offsetY-8)+"px";
+}
+function hideTooltip(){ tip.style.display="none"; }
+
+window.addEventListener("resize",()=>{
+  W=wrap.clientWidth; H=wrap.clientHeight;
+  sim.force("center",d3.forceCenter(W/2,H/2)).alpha(0.1).restart();
+});
+</script>
+</body>
+</html>

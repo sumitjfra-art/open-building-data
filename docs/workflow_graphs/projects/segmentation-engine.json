@@ -1,0 +1,238 @@
+{
+  "project_id": "segmentation-engine",
+  "generated_at": "2026-12-17T16:44:30.502936Z",
+  "entry_node": "1",
+  "end_nodes": [
+    "10"
+  ],
+  "state_channels": [
+    "charts",
+    "docx_file",
+    "market_sizing",
+    "screening_df"
+  ],
+  "stats": {
+    "total_nodes": 10,
+    "total_edges": 10,
+    "cycles": 0,
+    "state_channels": 4,
+    "completed": 8,
+    "pct_done": 80
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Import measured profiles (Zenodo 3899018)",
+      "type": "data_ingestion",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#2E75B6",
+      "type_label": "Data Ingestion",
+      "class_label": "TOOL",
+      "status": "completed",
+      "description": "import_zenodo_3899018.py: read CSV, convert to UTC, write parquet",
+      "state_reads": [],
+      "state_writes": [
+        "screening_df"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Validate repository",
+      "type": "data_validation",
+      "class": "router",
+      "shape": "diamond",
+      "color": "#C00000",
+      "type_label": "Data Validation",
+      "class_label": "ROUTER",
+      "status": "completed",
+      "description": "validate_repo.py: schema, units, timestamps; fail stops pipeline",
+      "state_reads": [],
+      "state_writes": []
+    },
+    {
+      "id": "3",
+      "name": "Scope sizing per building",
+      "type": "data_analysis",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#1F3864",
+      "type_label": "Data Analysis",
+      "class_label": "TOOL",
+      "status": "completed",
+      "description": "scope_sizing.py: compute TX, ACB, UPS for scenarios A-D, L",
+      "state_reads": [
+        "market_sizing"
+      ],
+      "state_writes": []
+    },
+    {
+      "id": "4",
+      "name": "Extract load-shape features",
+      "type": "data_analysis",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#1F3864",
+      "type_label": "Data Analysis",
+      "class_label": "TOOL",
+      "status": "completed",
+      "description": "segment_buildings.py: calculate load factor, base ratio, night/day, weekend, seasonality",
+      "state_reads": [],
+      "state_writes": []
+    },
+    {
+      "id": "5",
+      "name": "Flag duplicate profiles",
+      "type": "data_validation",
+      "class": "router",
+      "shape": "diamond",
+      "color": "#C00000",
+      "type_label": "Data Validation",
+      "class_label": "ROUTER",
+      "status": "completed",
+      "description": "verify: identical profiles excluded from clustering",
+      "state_reads": [],
+      "state_writes": []
+    },
+    {
+      "id": "6",
+      "name": "Cluster + archetype labels",
+      "type": "data_analysis",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#1F3864",
+      "type_label": "Data Analysis",
+      "class_label": "TOOL",
+      "status": "completed",
+      "description": "k-means by silhouette, Ward ARI check, rule archetypes, size brackets",
+      "state_reads": [],
+      "state_writes": []
+    },
+    {
+      "id": "7",
+      "name": "Link segments to sizing outcomes",
+      "type": "data_analysis",
+      "class": "aggregator",
+      "shape": "ellipse",
+      "color": "#1F3864",
+      "type_label": "Data Analysis",
+      "class_label": "AGGREGATOR",
+      "status": "completed",
+      "description": "aggregator: merge features with scope_sizing.json: TX step, BESS hours, EV room, PV coincidence",
+      "state_reads": [
+        "market_sizing"
+      ],
+      "state_writes": []
+    },
+    {
+      "id": "8",
+      "name": "Segmentation report + charts",
+      "type": "document_build",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#3DCD58",
+      "type_label": "Document Build",
+      "class_label": "TOOL",
+      "status": "completed",
+      "description": "report.md, segments.json, PNG plot",
+      "state_reads": [
+        "charts",
+        "docx_file"
+      ],
+      "state_writes": []
+    },
+    {
+      "id": "9",
+      "name": "Review segments (SJ)",
+      "type": "verification",
+      "class": "human",
+      "shape": "hexagon",
+      "color": "#E74C3C",
+      "type_label": "Verification",
+      "class_label": "HUMAN",
+      "status": "pending",
+      "description": "human review of segment names and thresholds",
+      "state_reads": [],
+      "state_writes": []
+    },
+    {
+      "id": "10",
+      "name": "Per-segment PV/BESS/EV scenario sizing",
+      "type": "data_analysis",
+      "class": "tool",
+      "shape": "rect",
+      "color": "#1F3864",
+      "type_label": "Data Analysis",
+      "class_label": "TOOL",
+      "status": "pending",
+      "description": "model scenarios B-D per segment archetype for measured plants",
+      "state_reads": [
+        "market_sizing"
+      ],
+      "state_writes": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "type": "conditional",
+      "label": "validates"
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "3",
+      "to": "4",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "3",
+      "to": "5",
+      "type": "conditional",
+      "label": "validates"
+    },
+    {
+      "from": "4",
+      "to": "5",
+      "type": "conditional",
+      "label": "validates"
+    },
+    {
+      "from": "5",
+      "to": "6",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "6",
+      "to": "7",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "7",
+      "to": "8",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "8",
+      "to": "9",
+      "type": "direct",
+      "label": ""
+    },
+    {
+      "from": "9",
+      "to": "10",
+      "type": "direct",
+      "label": ""
+    }
+  ],
+  "predictions": []
+}

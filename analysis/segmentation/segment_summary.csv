@@ -1,0 +1,6 @@
+segment,n,size_brackets,archetypes,peak_kw,load_factor,base_ratio,peak_sharpness,night_day_ratio,weekend_weekday_ratio,winter_summer_ratio,daytime_energy_share,hours_above_90pct_peak,bess_shave10_hours,tx_step_oversize,tx_mean_utilisation,ev_night_headroom_pct_of_peak
+S1_day_weekday_peaky_winter,4,M 100-500 kW: 2; S <100 kW: 2,day_weekday: 3; day_seven_day: 1,218.105,0.095,0.014,0.695,0.167,0.348,1.886,0.692,5.5,1.06,1.778,0.034,1.054
+S2_day_reduced_weekend_spiky,11,S <100 kW: 11,day_reduced_weekend: 10; day_seven_day: 1,26.78,0.207,0.016,0.755,0.191,0.747,0.962,0.639,2.5,0.361,6.443,0.02,0.947
+S3_day_weekday,8,L 0.5-2 MW: 3; M 100-500 kW: 3; XL >2 MW: 2,day_weekday: 8,829.3,0.304,0.036,0.848,0.226,0.18,0.966,0.529,14.125,1.402,1.326,0.152,0.8
+S4_day_reduced_weekend,25,L 0.5-2 MW: 3; M 100-500 kW: 5; S <100 kW: 17,day_reduced_weekend: 9; 24h_seven_day: 7; 24h_reduced_weekend: 3; day_weekday: 3; 24h_weekday: 2; day_seven_day: 1,45.25,0.402,0.135,0.815,0.499,0.788,0.964,0.467,12.75,1.117,3.823,0.07,0.69
+S5_continuous_flat,4,L 0.5-2 MW: 2; XL >2 MW: 2,continuous_flat: 4,2099.43,0.8,0.731,0.928,0.933,0.984,0.953,0.385,367.375,5.753,1.196,0.487,0.282
