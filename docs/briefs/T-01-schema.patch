@@ -1,0 +1,676 @@
+diff --git a/buildings/eu_colocation_2000kw_002/metadata.json b/buildings/eu_colocation_2000kw_002/metadata.json
+index ce5ebdf..ef5c809 100644
+--- a/buildings/eu_colocation_2000kw_002/metadata.json
++++ b/buildings/eu_colocation_2000kw_002/metadata.json
+@@ -15,6 +15,7 @@
+   "design_pue": 1.35,
+   "total_connected_load_kw": 2950.0,
+   "peak_demand_kw": 1985.4,
++  "peak_demand_basis": "load_list",
+   "grid": {
+     "import_limit_kw": 2000,
+     "export_limit_kw": 300,
+diff --git a/buildings/eu_edge_dc_0800kw_001/metadata.json b/buildings/eu_edge_dc_0800kw_001/metadata.json
+index 1abca3a..c42175d 100644
+--- a/buildings/eu_edge_dc_0800kw_001/metadata.json
++++ b/buildings/eu_edge_dc_0800kw_001/metadata.json
+@@ -15,6 +15,7 @@
+   "design_pue": 1.4,
+   "total_connected_load_kw": 1015.0,
+   "peak_demand_kw": 734.05,
++  "peak_demand_basis": "load_list",
+   "grid": {
+     "import_limit_kw": 800,
+     "export_limit_kw": 0,
+diff --git a/schemas/load_profile_schema.json b/schemas/load_profile_schema.json
+index d2fa63c..12852c4 100644
+--- a/schemas/load_profile_schema.json
++++ b/schemas/load_profile_schema.json
+@@ -1,59 +1,136 @@
+ {
+   "title": "Time-series profiles (profiles/*.csv or *.parquet)",
+   "description": "Frictionless Table Schema style, one entry per profile kind. All files: first column timestamp_utc, ISO 8601 UTC with Z suffix, interval-start convention, strictly increasing, fixed step = metadata.profiles.interval_minutes, no gaps, no missing values. Values are interval-average power. Sign convention: load_positive (consumption and BESS charging > 0; PV generation > 0 in its own column). A file may be .csv or .parquet with the same stem and columns.",
+-  "timestamp": { "name": "timestamp_utc", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
++  "timestamp": {
++    "name": "timestamp_utc",
++    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
++  },
+   "profiles": {
+     "total_load_15min": {
+       "required": true,
+-      "description": "Building load at the point of common coupling, excluding EV charging, PV and BESS.",
++      "description": "Building load at the point of common coupling, excluding EV charging, PV and BESS. reactive_power_kvar is optional when the source has active power only.",
+       "fields": [
+-        { "name": "active_power_kw", "unit": "kW", "required": true, "minimum": 0 },
+-        { "name": "reactive_power_kvar", "unit": "kVAR", "required": true },
+-        { "name": "voltage_v", "unit": "V", "required": false, "minimum": 0 },
+-        { "name": "ambient_temp_c", "unit": "degC", "required": false, "minimum": -50, "maximum": 60 }
++        {
++          "name": "active_power_kw",
++          "unit": "kW",
++          "required": true,
++          "minimum": 0
++        },
++        {
++          "name": "reactive_power_kvar",
++          "unit": "kVAR",
++          "required": false
++        },
++        {
++          "name": "voltage_v",
++          "unit": "V",
++          "required": false,
++          "minimum": 0
++        },
++        {
++          "name": "ambient_temp_c",
++          "unit": "degC",
++          "required": false,
++          "minimum": -50,
++          "maximum": 60
++        }
+       ]
+     },
+     "submeter_hvac": {
+       "required": false,
+       "description": "Cooling and mechanical sub-metering. Subset of total_load_15min.",
+       "fields": [
+-        { "name": "cooling_kw", "unit": "kW", "required": true, "minimum": 0 },
+-        { "name": "pumps_fans_kw", "unit": "kW", "required": false, "minimum": 0 }
++        {
++          "name": "cooling_kw",
++          "unit": "kW",
++          "required": true,
++          "minimum": 0
++        },
++        {
++          "name": "pumps_fans_kw",
++          "unit": "kW",
++          "required": false,
++          "minimum": 0
++        }
+       ]
+     },
+     "it_load": {
+       "required": false,
+       "description": "IT load at UPS output (data centres). Subset of total_load_15min.",
+       "fields": [
+-        { "name": "it_power_kw", "unit": "kW", "required": true, "minimum": 0 }
++        {
++          "name": "it_power_kw",
++          "unit": "kW",
++          "required": true,
++          "minimum": 0
++        }
+       ]
+     },
+     "pv_generation": {
+       "required": "if metadata.der.pv",
+       "fields": [
+-        { "name": "pv_ac_kw", "unit": "kW", "required": true, "minimum": 0, "maximum_ref": "der.pv.ac_kw" },
+-        { "name": "irradiance_poa_wm2", "unit": "W/m2", "required": false, "minimum": 0, "maximum": 1500 }
++        {
++          "name": "pv_ac_kw",
++          "unit": "kW",
++          "required": true,
++          "minimum": 0,
++          "maximum_ref": "der.pv.ac_kw"
++        },
++        {
++          "name": "irradiance_poa_wm2",
++          "unit": "W/m2",
++          "required": false,
++          "minimum": 0,
++          "maximum": 1500
++        }
+       ]
+     },
+     "bess": {
+       "required": "if metadata.der.bess",
+       "fields": [
+-        { "name": "bess_power_kw", "unit": "kW", "required": true, "abs_maximum_ref": "der.bess.power_kw", "description": "+ charging, - discharging (AC side)" },
+-        { "name": "bess_soc_pct", "unit": "%", "required": true, "minimum": 0, "maximum": 100 }
++        {
++          "name": "bess_power_kw",
++          "unit": "kW",
++          "required": true,
++          "abs_maximum_ref": "der.bess.power_kw",
++          "description": "+ charging, - discharging (AC side)"
++        },
++        {
++          "name": "bess_soc_pct",
++          "unit": "%",
++          "required": true,
++          "minimum": 0,
++          "maximum": 100
++        }
+       ]
+     },
+     "ev_charging": {
+       "required": "if metadata.der.ev",
+       "fields": [
+-        { "name": "ev_power_kw", "unit": "kW", "required": true, "minimum": 0, "maximum_ref": "der.ev.chargers.total_kw" },
+-        { "name": "ev_sessions_active", "unit": "count", "required": false, "minimum": 0 }
++        {
++          "name": "ev_power_kw",
++          "unit": "kW",
++          "required": true,
++          "minimum": 0,
++          "maximum_ref": "der.ev.chargers.total_kw"
++        },
++        {
++          "name": "ev_sessions_active",
++          "unit": "count",
++          "required": false,
++          "minimum": 0
++        }
+       ]
+     },
+     "grid_exchange": {
+       "required": false,
+       "description": "Net site exchange: total_load + ev + bess - pv. Positive = import. If present, it must match that sum within 1 kW.",
+       "fields": [
+-        { "name": "grid_power_kw", "unit": "kW", "required": true }
++        {
++          "name": "grid_power_kw",
++          "unit": "kW",
++          "required": true
++        }
+       ]
+     }
+   }
+diff --git a/schemas/metadata_schema.json b/schemas/metadata_schema.json
+index 57f4391..28191fd 100644
+--- a/schemas/metadata_schema.json
++++ b/schemas/metadata_schema.json
+@@ -6,39 +6,128 @@
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+-    "schema_version", "building_id", "region", "country_code", "building_type",
+-    "data_origin", "floor_area_m2", "nominal_voltage_v", "frequency_hz",
+-    "service_level", "total_connected_load_kw", "peak_demand_kw", "grid",
+-    "der", "profiles", "source_license"
++    "schema_version",
++    "building_id",
++    "region",
++    "country_code",
++    "building_type",
++    "data_origin",
++    "nominal_voltage_v",
++    "frequency_hz",
++    "service_level",
++    "peak_demand_kw",
++    "peak_demand_basis",
++    "profiles",
++    "source_license"
+   ],
+   "properties": {
+-    "schema_version": { "const": "1.0.0" },
+-    "building_id": { "type": "string", "pattern": "^[a-z]{2}_[a-z0-9_]+_[0-9]{4,5}kw_[0-9]{3}$" },
+-    "name": { "type": "string" },
+-    "region": { "enum": ["EU"] },
+-    "country_code": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2" },
+-    "building_type": { "enum": ["data_center", "office", "industrial", "logistics", "mixed_use"] },
++    "schema_version": {
++      "const": "1.0.0"
++    },
++    "building_id": {
++      "type": "string",
++      "pattern": "^[a-z]{2}_[a-z0-9_]+_[0-9]{4,5}kw_[0-9]{3}$"
++    },
++    "name": {
++      "type": "string"
++    },
++    "region": {
++      "enum": [
++        "EU"
++      ]
++    },
++    "country_code": {
++      "type": "string",
++      "pattern": "^[A-Z]{2}$",
++      "description": "ISO 3166-1 alpha-2"
++    },
++    "building_type": {
++      "enum": [
++        "data_center",
++        "office",
++        "industrial",
++        "logistics",
++        "mixed_use"
++      ]
++    },
+     "data_origin": {
+-      "enum": ["measured", "modelled", "synthetic"],
++      "enum": [
++        "measured",
++        "modelled",
++        "synthetic"
++      ],
+       "description": "synthetic = generated by scripts in this repo; not from a real site"
+     },
+-    "floor_area_m2": { "type": "number", "exclusiveMinimum": 0 },
+-    "nominal_voltage_v": { "type": "string", "pattern": "^[0-9]+Y/[0-9]+$", "examples": ["400Y/230"] },
+-    "frequency_hz": { "enum": [50] },
+-    "service_level": { "enum": ["LV", "MV", "HV"] },
+-    "mv_voltage_kv": { "type": "number", "exclusiveMinimum": 0 },
+-    "it_load_kw": { "type": "number", "minimum": 0, "description": "Design IT load (data centres)" },
+-    "design_pue": { "type": "number", "minimum": 1 },
+-    "total_connected_load_kw": { "type": "number", "minimum": 0, "description": "Must equal sum of load_list connected_kw" },
+-    "peak_demand_kw": { "type": "number", "minimum": 0, "description": "Must equal sum of load_list demand_kw" },
++    "floor_area_m2": {
++      "type": "number",
++      "exclusiveMinimum": 0
++    },
++    "nominal_voltage_v": {
++      "type": "string",
++      "pattern": "^[0-9]+Y/[0-9]+$",
++      "examples": [
++        "400Y/230"
++      ]
++    },
++    "frequency_hz": {
++      "enum": [
++        50
++      ]
++    },
++    "service_level": {
++      "enum": [
++        "LV",
++        "MV",
++        "HV",
++        "unknown"
++      ]
++    },
++    "mv_voltage_kv": {
++      "type": "number",
++      "exclusiveMinimum": 0
++    },
++    "it_load_kw": {
++      "type": "number",
++      "minimum": 0,
++      "description": "Design IT load (data centres)"
++    },
++    "design_pue": {
++      "type": "number",
++      "minimum": 1
++    },
++    "total_connected_load_kw": {
++      "type": "number",
++      "minimum": 0,
++      "description": "Required when peak_demand_basis=load_list; must equal sum of load_list connected_kw"
++    },
++    "peak_demand_kw": {
++      "type": "number",
++      "minimum": 0,
++      "description": "If peak_demand_basis=load_list: sum of load_list demand_kw. If measured_profile: max of total_load active_power_kw."
++    },
+     "grid": {
+       "type": "object",
+       "additionalProperties": false,
+-      "required": ["import_limit_kw", "export_limit_kw"],
++      "required": [
++        "import_limit_kw",
++        "export_limit_kw"
++      ],
+       "properties": {
+-        "import_limit_kw": { "type": "number", "minimum": 0, "description": "Contracted / connection import capacity" },
+-        "export_limit_kw": { "type": "number", "minimum": 0, "description": "0 = zero-export site" },
+-        "site_power_factor": { "type": "number", "minimum": 0, "maximum": 1 }
++        "import_limit_kw": {
++          "type": "number",
++          "minimum": 0,
++          "description": "Contracted / connection import capacity"
++        },
++        "export_limit_kw": {
++          "type": "number",
++          "minimum": 0,
++          "description": "0 = zero-export site"
++        },
++        "site_power_factor": {
++          "type": "number",
++          "minimum": 0,
++          "maximum": 1
++        }
+       }
+     },
+     "der": {
+@@ -48,48 +137,129 @@
+         "pv": {
+           "type": "object",
+           "additionalProperties": false,
+-          "required": ["dc_kwp", "ac_kw"],
++          "required": [
++            "dc_kwp",
++            "ac_kw"
++          ],
+           "properties": {
+-            "dc_kwp": { "type": "number", "minimum": 0 },
+-            "ac_kw": { "type": "number", "minimum": 0 },
+-            "mounting": { "enum": ["roof", "carport", "ground", "facade", "mixed"] },
+-            "tilt_deg": { "type": "number", "minimum": 0, "maximum": 90 },
+-            "azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360, "description": "180 = south" }
++            "dc_kwp": {
++              "type": "number",
++              "minimum": 0
++            },
++            "ac_kw": {
++              "type": "number",
++              "minimum": 0
++            },
++            "mounting": {
++              "enum": [
++                "roof",
++                "carport",
++                "ground",
++                "facade",
++                "mixed"
++              ]
++            },
++            "tilt_deg": {
++              "type": "number",
++              "minimum": 0,
++              "maximum": 90
++            },
++            "azimuth_deg": {
++              "type": "number",
++              "minimum": 0,
++              "maximum": 360,
++              "description": "180 = south"
++            }
+           }
+         },
+         "bess": {
+           "type": "object",
+           "additionalProperties": false,
+-          "required": ["energy_kwh", "power_kw"],
++          "required": [
++            "energy_kwh",
++            "power_kw"
++          ],
+           "properties": {
+-            "energy_kwh": { "type": "number", "minimum": 0 },
+-            "power_kw": { "type": "number", "minimum": 0 },
+-            "chemistry": { "enum": ["LFP", "NMC", "NaIon", "other"] },
+-            "round_trip_efficiency": { "type": "number", "minimum": 0, "maximum": 1 },
+-            "soc_min_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+-            "soc_max_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+-            "dispatch_strategy": { "enum": ["peak_shaving", "pv_self_consumption", "arbitrage", "backup", "mixed"] }
++            "energy_kwh": {
++              "type": "number",
++              "minimum": 0
++            },
++            "power_kw": {
++              "type": "number",
++              "minimum": 0
++            },
++            "chemistry": {
++              "enum": [
++                "LFP",
++                "NMC",
++                "NaIon",
++                "other"
++              ]
++            },
++            "round_trip_efficiency": {
++              "type": "number",
++              "minimum": 0,
++              "maximum": 1
++            },
++            "soc_min_pct": {
++              "type": "number",
++              "minimum": 0,
++              "maximum": 100
++            },
++            "soc_max_pct": {
++              "type": "number",
++              "minimum": 0,
++              "maximum": 100
++            },
++            "dispatch_strategy": {
++              "enum": [
++                "peak_shaving",
++                "pv_self_consumption",
++                "arbitrage",
++                "backup",
++                "mixed"
++              ]
++            }
+           }
+         },
+         "ev": {
+           "type": "object",
+           "additionalProperties": false,
+-          "required": ["chargers"],
++          "required": [
++            "chargers"
++          ],
+           "properties": {
+             "chargers": {
+               "type": "array",
+               "items": {
+                 "type": "object",
+                 "additionalProperties": false,
+-                "required": ["type", "power_kw", "qty"],
++                "required": [
++                  "type",
++                  "power_kw",
++                  "qty"
++                ],
+                 "properties": {
+-                  "type": { "enum": ["AC", "DC"] },
+-                  "power_kw": { "type": "number", "exclusiveMinimum": 0 },
+-                  "qty": { "type": "integer", "minimum": 1 }
++                  "type": {
++                    "enum": [
++                      "AC",
++                      "DC"
++                    ]
++                  },
++                  "power_kw": {
++                    "type": "number",
++                    "exclusiveMinimum": 0
++                  },
++                  "qty": {
++                    "type": "integer",
++                    "minimum": 1
++                  }
+                 }
+               }
+             },
+-            "load_management": { "type": "boolean" }
++            "load_management": {
++              "type": "boolean"
++            }
+           }
+         }
+       }
+@@ -97,26 +267,149 @@
+     "profiles": {
+       "type": "object",
+       "additionalProperties": false,
+-      "required": ["interval_minutes", "timezone", "start_utc", "end_utc"],
++      "required": [
++        "interval_minutes",
++        "timezone",
++        "start_utc",
++        "end_utc"
++      ],
+       "properties": {
+-        "interval_minutes": { "enum": [1, 5, 15, 30, 60] },
+-        "timezone": { "const": "UTC" },
+-        "start_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+-        "end_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+-        "sign_convention": { "const": "load_positive", "description": "Consumption and BESS charging positive; PV generation positive in its own column" }
++        "interval_minutes": {
++          "enum": [
++            1,
++            5,
++            15,
++            30,
++            60
++          ]
++        },
++        "timezone": {
++          "const": "UTC"
++        },
++        "start_utc": {
++          "type": "string",
++          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
++        },
++        "end_utc": {
++          "type": "string",
++          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
++        },
++        "sign_convention": {
++          "const": "load_positive",
++          "description": "Consumption and BESS charging positive; PV generation positive in its own column"
++        }
+       }
+     },
+-    "source_license": { "enum": ["CC-BY-4.0", "CC0-1.0", "ODbL-1.0"] },
+-    "source_url": { "type": "string", "pattern": "^https://" },
+-    "attribution": { "type": "string" },
+-    "generator": { "type": "string", "description": "Script that produced synthetic data" },
+-    "notes": { "type": "string" }
++    "source_license": {
++      "enum": [
++        "CC-BY-4.0",
++        "CC0-1.0",
++        "ODbL-1.0"
++      ]
++    },
++    "source_url": {
++      "type": "string",
++      "pattern": "^https://"
++    },
++    "attribution": {
++      "type": "string"
++    },
++    "generator": {
++      "type": "string",
++      "description": "Script that produced synthetic data"
++    },
++    "notes": {
++      "type": "string"
++    },
++    "peak_demand_basis": {
++      "enum": [
++        "load_list",
++        "measured_profile"
++      ],
++      "description": "load_list: electrical/load_list.csv exists and drives the totals. measured_profile: no load list; peak taken from the measured profile."
++    },
++    "nominal_voltage_basis": {
++      "enum": [
++        "documented",
++        "assumed_national_standard"
++      ],
++      "description": "assumed_national_standard = source does not state it; the national LV standard is used"
++    },
++    "source_files": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "file",
++          "column"
++        ],
++        "properties": {
++          "file": {
++            "type": "string"
++          },
++          "column": {
++            "type": "string"
++          },
++          "md5": {
++            "type": "string",
++            "pattern": "^[0-9a-f]{32}$"
++          }
++        }
++      },
++      "description": "Exact source file(s) and column(s) the profiles were converted from"
++    },
++    "source_doi": {
++      "type": "string",
++      "pattern": "^10\\.[0-9]+/.+$"
++    },
++    "source_timezone_handling": {
++      "type": "string",
++      "description": "How source timestamps were mapped to UTC"
++    }
+   },
+   "allOf": [
+     {
+-      "if": { "properties": { "data_origin": { "const": "synthetic" } } },
+-      "then": { "required": ["generator"], "not": { "required": ["source_url"] } },
+-      "else": { "required": ["source_url", "attribution"] }
++      "if": {
++        "properties": {
++          "data_origin": {
++            "const": "synthetic"
++          }
++        }
++      },
++      "then": {
++        "required": [
++          "generator"
++        ],
++        "not": {
++          "required": [
++            "source_url"
++          ]
++        }
++      },
++      "else": {
++        "required": [
++          "source_url",
++          "attribution"
++        ]
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "peak_demand_basis": {
++            "const": "load_list"
++          }
++        }
++      },
++      "then": {
++        "required": [
++          "total_connected_load_kw",
++          "floor_area_m2",
++          "grid",
++          "der"
++        ]
++      }
+     }
+   ]
+ }
+diff --git a/scripts/generate_synthetic.py b/scripts/generate_synthetic.py
+index 7d4e3d7..e4a5341 100644
+--- a/scripts/generate_synthetic.py
++++ b/scripts/generate_synthetic.py
+@@ -277,6 +277,7 @@ def write_metadata(spec, ll, out, target):
+         "design_pue": spec["design_pue"],
+         "total_connected_load_kw": round(float(ll.connected_kw.sum()), 2),
+         "peak_demand_kw": round(float(ll.demand_kw.sum()), 2),
++        "peak_demand_basis": "load_list",
+         "grid": spec["grid"],
+         "der": spec["der"],
+         "profiles": {"interval_minutes": INTERVAL_MIN, "timezone": "UTC",
+diff --git a/templates/template_metadata.json b/templates/template_metadata.json
+index d900fff..f851713 100644
+--- a/templates/template_metadata.json
++++ b/templates/template_metadata.json
+@@ -15,6 +15,7 @@
+   "design_pue": 1.4,
+   "total_connected_load_kw": 0,
+   "peak_demand_kw": 0,
++  "peak_demand_basis": "load_list",
+   "grid": { "import_limit_kw": 0, "export_limit_kw": 0, "site_power_factor": 0.95 },
+   "der": {
+     "pv": { "dc_kwp": 0, "ac_kw": 0, "mounting": "roof", "tilt_deg": 15, "azimuth_deg": 180 },

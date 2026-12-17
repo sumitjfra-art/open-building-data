@@ -1,0 +1,85 @@
+{
+  "building_id": "de_industrial_0168kw_230",
+  "data_origin": "measured",
+  "assumptions": {
+    "lv_voltage_v": 400,
+    "default_site_power_factor": 0.95,
+    "design_margin": 0.1,
+    "transformer_max_loading": 0.8,
+    "transformer_standard_kva": [
+      250,
+      315,
+      400,
+      500,
+      630,
+      800,
+      1000,
+      1250,
+      1600,
+      2000,
+      2500,
+      3150,
+      4000
+    ],
+    "acb_frame_a": [
+      630,
+      800,
+      1000,
+      1250,
+      1600,
+      2000,
+      2500,
+      3200,
+      4000,
+      5000,
+      6300
+    ],
+    "ups_output_pf": 1.0,
+    "ups_max_loading": 0.8,
+    "ups_standard_kva": [
+      100,
+      120,
+      160,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1600
+    ],
+    "site_power_factor": 0.95
+  },
+  "scenarios": {
+    "A_load": {
+      "peak_import_kw": 168.5,
+      "p99_import_kw": 134.5,
+      "peak_export_kw": 0.0,
+      "import_mwh": 526.5,
+      "export_mwh": 0.0,
+      "load_factor": 0.358,
+      "hours_over_import_limit": null,
+      "hours_over_export_limit": null,
+      "energy_over_export_limit_mwh": null,
+      "design_kw_with_margin": 185.4,
+      "sizing": {
+        "apparent_kva": 195.1,
+        "tx_required_kva": 243.9,
+        "tx_selected_kva": 250,
+        "incomer_current_a": 361.0,
+        "acb_frame_a": 630
+      }
+    }
+  },
+  "ups": {},
+  "der_indicators": {},
+  "findings": [],
+  "skipped": {
+    "load_list": "no electrical/load_list.csv: case L and UPS sizing skipped",
+    "grid_limits": "no metadata.grid: import/export limit checks skipped",
+    "der": "no metadata.der: only scenario A (building load), DER indicators skipped"
+  }
+}
