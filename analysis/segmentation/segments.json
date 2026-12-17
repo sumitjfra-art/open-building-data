@@ -1,0 +1,213 @@
+{
+  "method": {
+    "features": [
+      "load_factor",
+      "base_ratio",
+      "peak_sharpness",
+      "night_day_ratio",
+      "weekend_weekday_ratio",
+      "log_winter_summer_ratio",
+      "daytime_energy_share",
+      "ramp_p99"
+    ],
+    "scaler": "standard",
+    "algorithm": "k-means (n_init=50)",
+    "k": 5,
+    "silhouette_by_k": {
+      "2": 0.249,
+      "3": 0.26,
+      "4": 0.238,
+      "5": 0.277,
+      "6": 0.259,
+      "7": 0.275
+    },
+    "ward_agreement_ari": 0.435,
+    "seed": 0,
+    "local_timezone": "Europe/Berlin",
+    "n_clustered": 51,
+    "excluded_duplicates": [
+      "de_industrial_0081kw_228"
+    ]
+  },
+  "segments": {
+    "S1_day_weekday_peaky_winter": {
+      "n": 4,
+      "members": [
+        "de_industrial_0052kw_222",
+        "de_industrial_0073kw_117",
+        "de_industrial_0363kw_103",
+        "de_industrial_0391kw_101"
+      ],
+      "median": {
+        "peak_kw": 218.105,
+        "load_factor": 0.095,
+        "base_ratio": 0.014,
+        "peak_sharpness": 0.695,
+        "night_day_ratio": 0.167,
+        "weekend_weekday_ratio": 0.348,
+        "winter_summer_ratio": 1.886,
+        "daytime_energy_share": 0.692,
+        "hours_above_90pct_peak": 5.5,
+        "bess_shave10_hours": 1.06,
+        "tx_step_oversize": 1.778,
+        "tx_mean_utilisation": 0.034,
+        "ev_night_headroom_pct_of_peak": 1.054
+      },
+      "sizing_implications": [
+        "Short peaks: 10 % peak shaving needs ~1.1 h of BESS -> BESS for peak/TX reduction is attractive.",
+        "69% of energy at 08-17 h -> high PV self-consumption without export.",
+        "Overnight room below the design point ~105% of peak -> overnight EV charging fits in the same connection.",
+        "Load factor 0.10 -> connection sized by short peaks; peak/demand charges dominate.",
+        "Winter/summer 1.9 -> winter peak; PV does not reduce the design peak."
+      ]
+    },
+    "S2_day_reduced_weekend_spiky": {
+      "n": 11,
+      "members": [
+        "de_industrial_0009kw_203",
+        "de_industrial_0010kw_205",
+        "de_industrial_0021kw_212",
+        "de_industrial_0022kw_213",
+        "de_industrial_0026kw_214",
+        "de_industrial_0027kw_215",
+        "de_industrial_0029kw_216",
+        "de_industrial_0029kw_217",
+        "de_industrial_0060kw_223",
+        "de_industrial_0065kw_225",
+        "de_industrial_0073kw_226"
+      ],
+      "median": {
+        "peak_kw": 26.78,
+        "load_factor": 0.207,
+        "base_ratio": 0.016,
+        "peak_sharpness": 0.755,
+        "night_day_ratio": 0.191,
+        "weekend_weekday_ratio": 0.747,
+        "winter_summer_ratio": 0.962,
+        "daytime_energy_share": 0.639,
+        "hours_above_90pct_peak": 2.5,
+        "bess_shave10_hours": 0.361,
+        "tx_step_oversize": 6.443,
+        "tx_mean_utilisation": 0.02,
+        "ev_night_headroom_pct_of_peak": 0.947
+      },
+      "sizing_implications": [
+        "Short peaks: 10 % peak shaving needs ~0.4 h of BESS -> BESS for peak/TX reduction is attractive.",
+        "64% of energy at 08-17 h -> high PV self-consumption without export.",
+        "Overnight room below the design point ~95% of peak -> overnight EV charging fits in the same connection.",
+        "Load factor 0.21 -> connection sized by short peaks; peak/demand charges dominate."
+      ]
+    },
+    "S3_day_weekday": {
+      "n": 8,
+      "members": [
+        "de_industrial_0103kw_116",
+        "de_industrial_0106kw_106",
+        "de_industrial_0120kw_105",
+        "de_industrial_0523kw_118",
+        "de_industrial_1136kw_109",
+        "de_industrial_1524kw_107",
+        "de_industrial_3698kw_113",
+        "de_industrial_4718kw_111"
+      ],
+      "median": {
+        "peak_kw": 829.3,
+        "load_factor": 0.304,
+        "base_ratio": 0.036,
+        "peak_sharpness": 0.848,
+        "night_day_ratio": 0.226,
+        "weekend_weekday_ratio": 0.18,
+        "winter_summer_ratio": 0.966,
+        "daytime_energy_share": 0.529,
+        "hours_above_90pct_peak": 14.125,
+        "bess_shave10_hours": 1.402,
+        "tx_step_oversize": 1.326,
+        "tx_mean_utilisation": 0.152,
+        "ev_night_headroom_pct_of_peak": 0.8
+      },
+      "sizing_implications": [
+        "Short peaks: 10 % peak shaving needs ~1.4 h of BESS -> BESS for peak/TX reduction is attractive.",
+        "53% of energy at 08-17 h -> high PV self-consumption without export.",
+        "Overnight room below the design point ~80% of peak -> overnight EV charging fits in the same connection."
+      ]
+    },
+    "S4_day_reduced_weekend": {
+      "n": 25,
+      "members": [
+        "de_industrial_0008kw_201",
+        "de_industrial_0008kw_202",
+        "de_industrial_0009kw_204",
+        "de_industrial_0010kw_206",
+        "de_industrial_0012kw_207",
+        "de_industrial_0014kw_208",
+        "de_industrial_0015kw_209",
+        "de_industrial_0019kw_210",
+        "de_industrial_0021kw_211",
+        "de_industrial_0031kw_218",
+        "de_industrial_0041kw_219",
+        "de_industrial_0044kw_119",
+        "de_industrial_0045kw_220",
+        "de_industrial_0052kw_221",
+        "de_industrial_0063kw_224",
+        "de_industrial_0081kw_227",
+        "de_industrial_0081kw_228",
+        "de_industrial_0114kw_112",
+        "de_industrial_0115kw_229",
+        "de_industrial_0168kw_230",
+        "de_industrial_0175kw_110",
+        "de_industrial_0369kw_114",
+        "de_industrial_1252kw_108",
+        "de_industrial_1422kw_120",
+        "de_industrial_1794kw_102"
+      ],
+      "median": {
+        "peak_kw": 45.25,
+        "load_factor": 0.402,
+        "base_ratio": 0.135,
+        "peak_sharpness": 0.815,
+        "night_day_ratio": 0.499,
+        "weekend_weekday_ratio": 0.788,
+        "winter_summer_ratio": 0.964,
+        "daytime_energy_share": 0.467,
+        "hours_above_90pct_peak": 12.75,
+        "bess_shave10_hours": 1.117,
+        "tx_step_oversize": 3.823,
+        "tx_mean_utilisation": 0.07,
+        "ev_night_headroom_pct_of_peak": 0.69
+      },
+      "sizing_implications": [
+        "Short peaks: 10 % peak shaving needs ~1.1 h of BESS -> BESS for peak/TX reduction is attractive.",
+        "Overnight room below the design point ~69% of peak -> overnight EV charging fits in the same connection."
+      ]
+    },
+    "S5_continuous_flat": {
+      "n": 4,
+      "members": [
+        "de_industrial_2798kw_104",
+        "de_industrial_2917kw_115",
+        "eu_colocation_2000kw_002",
+        "eu_edge_dc_0800kw_001"
+      ],
+      "median": {
+        "peak_kw": 2099.43,
+        "load_factor": 0.8,
+        "base_ratio": 0.731,
+        "peak_sharpness": 0.928,
+        "night_day_ratio": 0.933,
+        "weekend_weekday_ratio": 0.984,
+        "winter_summer_ratio": 0.953,
+        "daytime_energy_share": 0.385,
+        "hours_above_90pct_peak": 367.375,
+        "bess_shave10_hours": 5.753,
+        "tx_step_oversize": 1.196,
+        "tx_mean_utilisation": 0.487,
+        "ev_night_headroom_pct_of_peak": 0.282
+      },
+      "sizing_implications": [
+        "Only 38% of energy at 08-17 h -> PV will export or need BESS; check export limit.",
+        "Overnight room only ~28% of peak -> EV charging needs managed charging or a larger connection.",
+        "High load factor -> TX runs loaded; little diversity to exploit; check TX losses and N+1."
+      ]
+    }
+  }
+}
