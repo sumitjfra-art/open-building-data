@@ -291,7 +291,8 @@ def main() -> int:
     for meta, r in zip(SOURCES, results):
         if r["status"] != "ok":
             print(f"  {meta['file']}: {r['status'].upper()} - {r['reason']}")
-    return 1 if any(r["status"] == "error" for r in results) else 0
+    # Any rejected file or skipped plant is a failed import: exit non-zero so CI and callers notice.
+    return 1 if skipped or any(r["status"] != "ok" for r in results) else 0
 
 
 if __name__ == "__main__":

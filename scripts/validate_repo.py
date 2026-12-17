@@ -338,7 +338,9 @@ def main():
         loaded = check_profiles(bid, bdir, pr_schema, md, rep)
         if measured:
             ap = loaded.get(("total_load_15min", "active_power_kw")) if loaded else None
-            if ap is not None:
+            if ap is not None and len(ap) == 0:
+                rep.err(bid, "profiles/total_load_15min has no data rows; cannot check peak_demand_kw")
+            elif ap is not None:
                 peak = float(ap.max())
                 if abs(md.get("peak_demand_kw", -1) - peak) > 1:
                     rep.err(bid, f"metadata.peak_demand_kw {md.get('peak_demand_kw')} != measured profile max {peak:.2f}")
